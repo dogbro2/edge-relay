@@ -1,0 +1,7 @@
+[build]
+  publish = "pages/public"
+  command = ""
+
+# Runtime variables for Edge Functions must be set in the Netlify UI / CLI
+# (Site configuration → Environment variables). Values in [build.environment]
+# are not visible to Edge Functions.

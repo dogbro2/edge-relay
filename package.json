@@ -1,0 +1,22 @@
+{
+  "name": "edge-doh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "High-performance DNS over HTTPS edge proxy with ECS, TTL management and two-tier caching for Cloudflare Workers / Pages, Vercel, Netlify and Deno.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "pages:dev": "cd pages && wrangler pages dev",
+    "pages:deploy": "cd pages && wrangler pages deploy",
+    "vercel:deploy": "vercel deploy --prod",
+    "netlify:deploy": "netlify deploy --prod",
+    "node": "node dev/node-server.js",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

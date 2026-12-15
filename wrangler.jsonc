@@ -1,0 +1,36 @@
+// Cloudflare Workers 設定：npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edge-doh",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  // 綁定自訂網域後 L2（Cache API）才會生效；workers.dev 上 Cache API 為 no-op。
+  // "routes": [{ "pattern": "dns.example.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "vars": {
+    // 所有變數皆有內建預設值，只有要覆蓋時才需要保留／修改；刪掉任一行即回退預設。
+    "DOH_PATH": "/dns-query",          // RFC 8484 端點；私有使用建議改成隨機後綴，如 "/q-7f3a9c"
+    "JSON_PATH": "/resolve",           // JSON API；"" 關閉
+    "UI_PATH": "/",                    // 網頁控制台路徑；"" 關閉
+    "UI_ENABLED": "true",
+    "UPSTREAM_DOH": "https://dns.google/dns-query,https://cloudflare-dns.com/dns-query",
+    "UPSTREAM_STRATEGY": "failover",   // failover | race
+    "UPSTREAM_TIMEOUT_MS": "2500",
+    "ECS_ENABLED": "true",
+    "ECS_IPV4_PREFIX": "24",
+    "ECS_IPV6_PREFIX": "56",
+    "ECS_RESPECT_CLIENT": "true",
+    "ECS_FALLBACK_IP": "",
+    "MIN_TTL": "60",
+    "MAX_TTL": "86400",
+    "NEGATIVE_TTL": "300",
+    "CACHE_L1_ENABLED": "true",
+    "CACHE_L1_MAX_ENTRIES": "5000",
+    "CACHE_L2_ENABLED": "true",
+    "CDN_CACHE": "false",
+    "RATE_LIMIT_RPM": "0",
+    "CORS_ORIGIN": "*",
+    "DISGUISE": ""                      // 首頁偽裝："" 關 | nginx | 404 | https://要鏡像的網站
+  }
+}
